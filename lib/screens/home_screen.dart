@@ -1,6 +1,9 @@
-import 'package:blachole_war_app/core/responsive_helper.dart';
-import 'package:blachole_war_app/widgets/background_color.dart';
+
+import 'package:blackhole_war_app/core/responsive_helper.dart';
+import 'package:blackhole_war_app/routes/app_router.dart';
+import 'package:blackhole_war_app/widgets/background_color.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -32,11 +35,21 @@ class HomeScreen extends StatelessWidget {
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    ElevatedButton(onPressed: () {}, child: const Text("INICIAR")),
+                    ElevatedButton(onPressed: () {
+                      context.push(AppRoutes.game);
+                    }, child: const Text("INICIAR")),
                     SizedBox(height: 20.h),
-                    ElevatedButton(onPressed: () {}, child: const Text("INSTRUCCIONES")),
+                    
+                    
+                    ElevatedButton(onPressed: () {
+                      context.push(AppRoutes.instruction);
+                    }, child: const Text("INSTRUCCIONES")),
                     SizedBox(height: 20.h),
-                    ElevatedButton(onPressed: () {}, child: const Text("CRÉDITOS")),
+                    
+                    
+                    ElevatedButton(onPressed: () {
+                      context.push(AppRoutes.credit);
+                    }, child: const Text("CRÉDITOS")),
                     
                   ],
                 ),

@@ -1,5 +1,6 @@
-import 'package:blachole_war_app/core/responsive_helper.dart';
-import 'package:blachole_war_app/screens/home_screen.dart';
+
+import 'package:blackhole_war_app/core/responsive_helper.dart';
+import 'package:blackhole_war_app/routes/app_router.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -14,9 +15,10 @@ class MainApp extends StatelessWidget {
     
     Responsive.init(context);
     
-    return const MaterialApp(
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
-      home: HomeScreen(),
+      // home: HomeScreen(),
+      routerConfig: appRouter,
     );
   }
 }

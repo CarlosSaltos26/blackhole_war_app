@@ -1,3 +1,3 @@
-# blachole_war_app
+# blackhole_war_app
 
 A new Flutter project.
