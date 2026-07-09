@@ -1,6 +1,7 @@
 
 import 'package:blackhole_war_app/core/responsive_helper.dart';
 import 'package:blackhole_war_app/routes/app_router.dart';
+import 'package:blackhole_war_app/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -19,6 +20,7 @@ class MainApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       // home: HomeScreen(),
       routerConfig: appRouter,
+      theme: appTheme,
     );
   }
 }
