@@ -30,6 +30,14 @@ class _InstructionScreenState extends State<InstructionScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+
+      appBar: AppBar(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      iconTheme: const IconThemeData(color: Colors.white), 
+    ),
+    extendBodyBehindAppBar: true,
+
       body: Stack(
         alignment: Alignment.bottomCenter,
         children: [

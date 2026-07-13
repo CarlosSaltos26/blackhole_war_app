@@ -36,7 +36,7 @@ class HomeScreen extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     ElevatedButton(onPressed: () {
-                      context.push(AppRoutes.game);
+                      context.go(AppRoutes.game);
                     }, child: const Text("INICIAR")),
                     SizedBox(height: 20.h),
                     
