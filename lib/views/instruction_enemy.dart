@@ -8,62 +8,77 @@ class InstructionEnemy extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        LogotipoJuego(),
 
-        Divider(
+      return Column(
+      children: [
+        const LogotipoJuego(),
+        
+        const Divider(
           color: Colors.white, 
-          height: 60, 
+          height: 40, 
           thickness: 1, 
           indent: 50, 
           endIndent: 50, 
         ),
-
+        
         Container(
           width: 1000.w,
-          height: 1000.h,
+          margin: const EdgeInsets.symmetric(horizontal: 20), 
           decoration: BoxDecoration(
-            color: Color.fromARGB(40, 255, 255, 255),
+            color: const Color.fromARGB(40, 255, 255, 255),
             borderRadius: BorderRadius.circular(25),
           ),
-          child: Padding(padding:EdgeInsetsGeometry.all(25),
-          child: Column(
-            children: [
-              SizedBox(
-                width: 200.w,
-                child: Image.asset('assets/ui/ins2.png'),
-              ),
-
-              SizedBox(
-                height: 40,
-              ),
-
-              Text('ENEMIGOS',
-              style: AppTypography.heading(40.sp),
-              ),
-              SizedBox(
-                height: 20,
-              ),
-              Text('16+ oleadas, cada una más letal',
-              style: AppTypography.heading(30.sp),
-              ),
-              Text('Cada oleada trae nuevos patrones de ataque y formaciones. Aprende su comportamiento o serás historia.'),
-              SizedBox(
-                height: 20,
-              ),
-              Text('Jefes al final de cada tanda',
-              style: AppTypography.heading(30.sp),
-              ),
-              Text('Cada cierto número de oleadas te espera un Boss con más vida, ataques especiales y su propia música de tensión.'),
-              
-            ],
-          )
-          )
+          child: Padding(
+            padding: const EdgeInsets.all(25), 
+            child: Column(
+              mainAxisSize: MainAxisSize.min, 
+              children: [
+                SizedBox(
+                  width: 200.w,
+                  child: Image.asset('assets/ui/ins2.png'),
+                ),
+        
+                const SizedBox(height: 30),
+        
+                Text(
+                  'ENEMIGOS',
+                  style: AppTypography.heading(50.sp),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 20),
+                
+                Text(
+                  '16+ oleadas, cada una más letal',
+                  style: AppTypography.heading(40.sp, color: AppColors.accent), 
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'Cada oleada trae nuevos patrones de ataque y formaciones. Aprende su comportamiento o serás historia.',
+                  style: AppTypography.body(26.sp, color: AppColors.textSecondary), 
+                  textAlign: TextAlign.center,
+                ),
+                
+                const SizedBox(height: 30),
+                
+                Text(
+                  'Jefes al final de cada tanda',
+                  style: AppTypography.heading(40.sp, color: AppColors.accent),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'Cada cierto número de oleadas te espera un Boss con más vida, ataques especiales y su propia música de tensión.',
+                  style: AppTypography.body(26.sp, color: AppColors.textSecondary), 
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
         ),
-
-        // Image.asset('assets/ui/ins1.png')
+        const SizedBox(height: 80), 
       ],
     );
+
   }
 }

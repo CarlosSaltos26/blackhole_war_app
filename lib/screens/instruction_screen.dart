@@ -46,6 +46,8 @@ class _InstructionScreenState extends State<InstructionScreen> {
          BottomNavigationBar(
           currentIndex: selectedIndex,
           type: BottomNavigationBarType.shifting,
+          selectedItemColor: Colors.white,
+          unselectedItemColor: Colors.white70,
           onTap: (value) {
             setState(() {
               selectedIndex = value;

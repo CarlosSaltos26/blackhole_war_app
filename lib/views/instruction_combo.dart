@@ -8,62 +8,77 @@ class InstructionCombo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    
     return Column(
       children: [
-        LogotipoJuego(),
-
-        Divider(
+        const LogotipoJuego(),
+        
+        const Divider(
           color: Colors.white, 
-          height: 60, 
+          height: 40, 
           thickness: 1, 
           indent: 50, 
           endIndent: 50, 
         ),
-
+        
         Container(
           width: 1000.w,
-          height: 1000.h,
+          margin: const EdgeInsets.symmetric(horizontal: 20), 
           decoration: BoxDecoration(
-            color: Color.fromARGB(40, 255, 255, 255),
+            color: const Color.fromARGB(40, 255, 255, 255),
             borderRadius: BorderRadius.circular(25),
           ),
-          child: Padding(padding:EdgeInsetsGeometry.all(25),
-          child: Column(
-            children: [
-              SizedBox(
-                width: 200.w,
-                child: Image.asset('assets/ui/ins3.png'),
-              ),
-
-              SizedBox(
-                height: 40,
-              ),
-
-              Text('COMBOS Y FEVER MODES',
-              style: AppTypography.heading(40.sp),
-              ),
-              SizedBox(
-                height: 20,
-              ),
-              Text('No dejes de disparar',
-              style: AppTypography.heading(30.sp),
-              ),
-              Text('Cada enemigo derribado sin fallar aumenta tu multiplicador de combo. Perder una vida o fallar reinicia el contador.'),
-              SizedBox(
-                height: 20,
-              ),
-              Text('Entra en Fever Mode',
-              style: AppTypography.heading(30.sp),
-              ),
-              Text('Al llegar a cierto combo, tu nave se sobrecarga: disparo más rápido, más puntos y una oleada de adrenalina — mientras dure.'),
-              
-            ],
-          )
-          )
+          child: Padding(
+            padding: const EdgeInsets.all(25), 
+            child: Column(
+              mainAxisSize: MainAxisSize.min, 
+              children: [
+                SizedBox(
+                  width: 200.w,
+                  child: Image.asset('assets/ui/ins3.png'),
+                ),
+        
+                const SizedBox(height: 30),
+        
+                Text(
+                  'COMBOS Y FEVER MODE',
+                  style: AppTypography.heading(50.sp),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 20),
+                
+                Text(
+                  'No dejes de disparar',
+                  style: AppTypography.heading(40.sp, color: AppColors.accent), 
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'Cada enemigo derribado sin fallar aumenta tu multiplicador de combo. Perder una vida o fallar reinicia el contador.',
+                  style: AppTypography.body(26.sp, color: AppColors.textSecondary), 
+                  textAlign: TextAlign.center,
+                ),
+                
+                const SizedBox(height: 30),
+                
+                Text(
+                  'Entra en Fever Mode',
+                  style: AppTypography.heading(40.sp, color: AppColors.accent),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'Al llegar a cierto combo, tu nave se sobrecarga: disparo más rápido, más puntos y una oleada de adrenalina — mientras dure.',
+                  style: AppTypography.body(26.sp, color: AppColors.textSecondary), 
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
         ),
-
-        // Image.asset('assets/ui/ins1.png')
+        const SizedBox(height: 80), 
       ],
     );
+
   }
 }

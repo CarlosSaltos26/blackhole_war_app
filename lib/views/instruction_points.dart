@@ -10,59 +10,72 @@ class InstructionPoints extends StatelessWidget {
   Widget build(BuildContext context) {
    return Column(
       children: [
-        LogotipoJuego(),
-
-        Divider(
+        const LogotipoJuego(),
+        
+        const Divider(
           color: Colors.white, 
-          height: 60, 
+          height: 40, 
           thickness: 1, 
           indent: 50, 
           endIndent: 50, 
         ),
-
+        
         Container(
           width: 1000.w,
-          height: 1000.h,
+          margin: const EdgeInsets.symmetric(horizontal: 20), 
           decoration: BoxDecoration(
-            color: Color.fromARGB(40, 255, 255, 255),
+            color: const Color.fromARGB(40, 255, 255, 255),
             borderRadius: BorderRadius.circular(25),
           ),
-          child: Padding(padding:EdgeInsetsGeometry.all(25),
-          child: Column(
-            children: [
-              SizedBox(
-                width: 200.w,
-                child: Image.asset('assets/ui/ins1.png'),
-              ),
-
-              SizedBox(
-                height: 40,
-              ),
-
-              Text('PUNTAJE Y VIDAS',
-              style: AppTypography.heading(40.sp),
-              ),
-              SizedBox(
-                height: 20,
-              ),
-              Text('Cada enemigo tiene su valor',
-              style: AppTypography.heading(30.sp),
-              ),
-              Text('Los enemigos básicos dan pocos puntos; los más resistentes y los jefes, muchos más. El multiplicador de combo se aplica sobre cada punto.'),
-              SizedBox(
-                height: 20,
-              ),
-              Text('Vidas limitadas',
-              style: AppTypography.heading(30.sp),
-              ),
-              Text('Empiezas con un número fijo de vidas. Si las pierdes todas, termina la partida — pero tu puntaje más alto queda registrado.'),
-              
-            ],
-          )
-          )
+          child: Padding(
+            padding: const EdgeInsets.all(25), 
+            child: Column(
+              mainAxisSize: MainAxisSize.min, 
+              children: [
+                SizedBox(
+                  width: 200.w,
+                  child: Image.asset('assets/ui/ins5.png'),
+                ),
+        
+                const SizedBox(height: 30),
+        
+                Text(
+                  'PUNTAJE Y VIDAS',
+                  style: AppTypography.heading(50.sp),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 20),
+                
+                Text(
+                  'Cada enemigo tiene su valor',
+                  style: AppTypography.heading(40.sp, color: AppColors.accent), 
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'Los enemigos básicos dan pocos puntos; los más resistentes y los jefes, muchos más. El multiplicador de combo se aplica sobre cada punto.',
+                  style: AppTypography.body(26.sp, color: AppColors.textSecondary), 
+                  textAlign: TextAlign.center,
+                ),
+                
+                const SizedBox(height: 30),
+                
+                Text(
+                  'Vidas limitadas',
+                  style: AppTypography.heading(40.sp, color: AppColors.accent),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'Empiezas con un número fijo de vidas. Si las pierdes todas, termina la partida — pero tu puntaje más alto queda registrado.',
+                  style: AppTypography.body(26.sp, color: AppColors.textSecondary), 
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
         ),
-
-        // Image.asset('assets/ui/ins1.png')
+        const SizedBox(height: 80), 
       ],
     );
   }
