@@ -1,4 +1,4 @@
-package com.example.blachole_war_app
+package com.example.blackhole_war_app
 
 import io.flutter.embedding.android.FlutterActivity
 
