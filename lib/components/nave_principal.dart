@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:blackhole_war_app/components/bala.dart';
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:sensors_plus/sensors_plus.dart';
@@ -13,9 +14,9 @@ class NavePrincipal extends SpriteComponent with HasGameReference {
         );
 
   // --- Configuración de movimiento ---
-  static const double _sensibilidad = 900.0; // qué tan rápido se mueve
-  static const double _zonaMuerta = 0.05; // ignora micro-inclinaciones
-  static const double _suavizado = 8.0; // suaviza el movimiento (lerp)
+  static const double _sensibilidad = 450.0; // qué tan rápido se mueve
+  static const double _zonaMuerta = 0.05; 
+  static const double _suavizado = 8.0; 
 
   StreamSubscription<AccelerometerEvent>? _accelSub;
   double _inclinacionX = 0.0; // valor crudo del sensor
@@ -57,6 +58,8 @@ class NavePrincipal extends SpriteComponent with HasGameReference {
   void update(double dt) {
     super.update(dt);
 
+    _tiempoDesdeUltimoDisparo += dt;
+
     // Zona muerta: si la inclinación es muy chica, no se mueve
     double inclinacionEfectiva = _inclinacionX.abs() < _zonaMuerta
         ? 0.0
@@ -75,4 +78,22 @@ class NavePrincipal extends SpriteComponent with HasGameReference {
     // Clamp para que no se salga de la pantalla
     position.x = position.x.clamp(_limiteIzq, _limiteDer);
   }
+
+
+  // --- Disparo ---
+  static const double _cadenciaDisparo = 0.18; // segundos entre disparos
+  double _tiempoDesdeUltimoDisparo = _cadenciaDisparo; // permite disparar de inmediato
+
+  void disparar() {
+    if (_tiempoDesdeUltimoDisparo < _cadenciaDisparo) return;
+    _tiempoDesdeUltimoDisparo = 0;
+
+    final bala = Bala(
+      position: Vector2(position.x, position.y - size.y / 2),
+    );
+
+    parent?.add(bala);
+  }
+
+
 }
